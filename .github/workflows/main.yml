@@ -1,0 +1,20 @@
+name: Keep Xray Alive
+
+on:
+  workflow_dispatch:  # اجرای دستی
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Xray
+        run: |
+          bash <(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.sh)
+
+      - name: Keep alive
+        run: |
+          echo "Keeping the action alive..."
+          while true; do
+            echo "Still running..."
+            sleep 300  # هر 5 دقیقه یه echo می‌زنه
+          done
